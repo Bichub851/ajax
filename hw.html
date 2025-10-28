@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 class="text-center text-success mt-5">Post List</h1>
+    <div class="row">
+        <div class="col-3"></div>
+        <div class="col-6">
+            <table class="table table-bordered w-100 mt-5">
+                <thead>
+                    <tr>
+                        <th class="p-3 bg-success">User Id</th>
+                        <th class="p-3 bg-success">Id</th>
+                        <th class="p-3 bg-success">Title</th>
+                        <th class="p-3 bg-success">body</th>
+                    </tr>
+                </thead>
+                <tbody id="result">
+                    
+                </tbody>
+            </table>
+        </div>
+        <div class="col-3"></div>
+    </div>
+</body>
+
+<script>
+    //create an instance for
+    const obj = new XMLHttpRequest()
+
+    //call the open method
+    obj.open("get","https://jsonplaceholder.typicode.com/posts")
+
+    // request send
+    obj.send()
+
+    console.log(obj.readyState);
+
+    obj.onreadystatechange = () => {
+        console.log(obj.readyState);
+        if(obj.readyState == 4) {
+            console.log("Response Received");
+            if (obj.status >= 200 && obj.status < 300){
+                let allPost = JSON.parse(obj.responseText)
+                console.log(allPost);
+                allPost.forEach((item) => {
+                    result.innerHTML +=  `
+                    <tr>
+                        <td>${item.userId}</td>
+                        <td>${item.id}</td>
+                        <td>${item.title}</td>
+                        <td>${item.body}</td>
+                    </tr>
+                    `
+                    
+                })
+                
+            }else{
+                console.log(`no response`);
+                
+            } 
+            
+        }
+    }
+    
+</script>
+
+</html>
